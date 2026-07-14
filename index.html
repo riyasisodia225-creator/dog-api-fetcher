@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dog API Fetcher — Vet Clinic Lobby</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Dog API Fetcher</h1>
+    <p class="subtitle">Vet Clinic Lobby Display — look up a breed to preview a photo</p>
+  </header>
+
+  <main>
+    <form id="fetch-form" novalidate>
+      <label for="breed-input">Breed name</label>
+      <input
+        type="text"
+        id="breed-input"
+        name="breed"
+        placeholder="e.g. labrador, poodle, beagle"
+        autocomplete="off"
+        aria-describedby="breed-error"
+        aria-invalid="false"
+      />
+      <button type="submit" id="fetch-btn">Fetch Photo</button>
+    </form>
+    <p id="breed-error" class="field-error" role="alert"></p>
+
+    <section class="stage" id="stage" aria-live="polite" aria-atomic="true">
+      <p class="state-text">
+        <strong>No dog yet</strong>
+        Type a breed above and press "Fetch Photo" to load an image.
+      </p>
+    </section>
+
+    <p class="breed-tag" id="breed-tag"></p>
+  </main>
+
+  <span class="sr-only" id="analytics-note"></span>
+
+  <script src="script.js"></script>
+</body>
+</html>
